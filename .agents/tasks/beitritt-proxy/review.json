@@ -1,0 +1,14 @@
+{
+  "verdict": "CHANGES_REQUESTED",
+  "findings": [
+    {
+      "id": "B1",
+      "file": "app/api/beitritt/route.ts",
+      "line": 3,
+      "description": "types/beitritt.ts is imported by route.ts (and BeitrittFormContent.tsx) but is not committed on the beitritt branch. git ls-files --others --exclude-standard confirms it is untracked. A fresh checkout of the branch fails TypeScript compilation and npm run build with a module-not-found error. The same applies to lib/beitrittValidation.ts, components/SignaturePad/, and features/BeitrittFormContent/index.ts, all imported by the committed BeitrittFormContent.tsx. Lint passed only because these files happened to be present in the working tree at the time.",
+      "consequence": "npm run build fails on a clean checkout; the branch cannot be deployed or validated in CI.",
+      "correction": "Commit types/beitritt.ts, lib/beitrittValidation.ts, lib/beitrittValidation.test.ts, components/SignaturePad/SignaturePad.tsx, components/SignaturePad/index.ts, features/BeitrittFormContent/index.ts, and the four app/*/beitritt/online-formular/ route files. Re-run npm run lint after adding them and amend or add a commit."
+    }
+  ],
+  "reviewDoc": "/Users/ronnykrammer/Code/Websites/feuerwehr-donaustauf-website/.agents/tasks/beitritt-proxy/review.md"
+}

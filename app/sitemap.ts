@@ -95,6 +95,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.5,
     },
     {
+      url: `${SITE_URL}/feuerwehr/beitritt/online-formular/`,
+      lastModified: new Date(),
+      changeFrequency: 'yearly',
+      priority: 0.5,
+    },
+    {
       url: `${SITE_URL}/first-responder/`,
       lastModified: new Date(),
       changeFrequency: 'yearly',
@@ -138,6 +144,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${SITE_URL}/verein/beitritt/`,
+      lastModified: new Date(),
+      changeFrequency: 'yearly',
+      priority: 0.5,
+    },
+    {
+      url: `${SITE_URL}/verein/beitritt/online-formular/`,
       lastModified: new Date(),
       changeFrequency: 'yearly',
       priority: 0.5,

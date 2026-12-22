@@ -42,7 +42,6 @@ function HeaderSideMenu(props: Readonly<HeaderSideMenuProps>): JSX.Element {
 
     if (wasOpen && !open && menuStack.length > 0) {
       // Menu closed - reset state for next open
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setMenuStack([]);
     }
 

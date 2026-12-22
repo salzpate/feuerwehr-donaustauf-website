@@ -113,9 +113,9 @@ function BeitrittFormContent({ backHref = '/feuerwehr/beitritt/', level = 'h1' }
 
   const handleTextChange =
     (field: keyof BeitrittFormData) =>
-    (event: ChangeEvent<HTMLInputElement>): void => {
-      updateField(field, event.target.value as never);
-    };
+      (event: ChangeEvent<HTMLInputElement>): void => {
+        updateField(field, event.target.value as never);
+      };
 
   const copyApplicantToAccountHolder = (): void => {
     const fullName = `${formData.firstName} ${formData.lastName}`.trim();
@@ -152,7 +152,7 @@ function BeitrittFormContent({ backHref = '/feuerwehr/beitritt/', level = 'h1' }
     setIsSubmitting(true);
 
     try {
-      const response = await fetch('/api/beitritt/', {
+      const response = await fetch('https://verein.feuerwehr-donaustauf.de/beitritt', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

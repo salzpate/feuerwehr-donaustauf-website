@@ -1,6 +1,7 @@
 'use client';
 
 import { ButtonLink, MoreLink } from '@salzpate/react-ui';
+import { usePathname } from 'next/navigation';
 import { JSX } from 'react';
 
 import { FfPageSection } from '@/components/FfPageSection';
@@ -12,6 +13,8 @@ interface BeitrittContentProps {
 }
 
 function BeitrittContent({ level, showContact = true }: Readonly<BeitrittContentProps>): JSX.Element {
+  const pathname = usePathname();
+  const onlineFormHref = pathname?.startsWith('/verein') ? '/verein/beitritt/online-formular/' : '/feuerwehr/beitritt/online-formular/';
   return (
     <FfPageSection headline="Mitglied werden – Mach mit bei unserer Feuerwehr!" level={level} id="beitritt">
       <div className="page-section pb-8">
@@ -49,13 +52,16 @@ function BeitrittContent({ level, showContact = true }: Readonly<BeitrittContent
         </div>
         <div>
           <h3 className="mb-4 text-lg tracking-tight text-secondary uppercase sm:text-xl lg:text-xl lg:font-medium dark:text-secondary-dark">Beitrittserklärung</h3>
-          <div className="mb-4">Über den folgenden Link gelangen Sie direkt zu unserer Beitrittserklärung. Bitte senden Sie das ausgefüllte und unterschriebene Formular an unsere Adresse.</div>
-          <div className="mt-4">
+          <div className="mb-4">Sie können unsere Beitrittserklärung bequem direkt online ausfüllen und unterschreiben oder als PDF herunterladen, ausdrucken und ausgefüllt an unsere Adresse senden.</div>
+          <div className="mt-4 flex flex-wrap gap-4">
+            <ButtonLink href={onlineFormHref} className="flex w-75 items-center justify-center">
+              <span>Online-Formular ausfüllen</span>
+            </ButtonLink>
             <ButtonLink href="/assets/Beitrittserklaerung_FF_Donaustauf.pdf" target="_blank" className="flex w-75 items-center">
               <span className="mr-2">
                 <ArrowDownTraySvgIcon />
               </span>
-              <span>Beitrittserklärung öffnen</span>
+              <span>Beitrittserklärung öffnen (PDF)</span>
             </ButtonLink>
           </div>
         </div>

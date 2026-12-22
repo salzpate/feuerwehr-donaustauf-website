@@ -186,18 +186,18 @@ NEWSLETTER=https://...
 
 <!-- BEGIN:nextjs-agent-rules -->
 
-## Next.js Bundled Documentation
+## This is NOT the Next.js you know
 
-This project uses Next.js. Before writing any Next.js code, read the bundled documentation to ensure you use the correct, version-matched APIs and patterns.
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 
-The documentation is located at: `node_modules/next/dist/docs/`
-
-Key sections:
-- `node_modules/next/dist/docs/01-app/` — App Router guides and API reference
-- `node_modules/next/dist/docs/02-pages/` — Pages Router guides and API reference
-- `node_modules/next/dist/docs/03-architecture/` — Next.js architecture
-- `node_modules/next/dist/docs/index.md` — Documentation index
-
-Always consult these docs for routing, data fetching, caching, and any other Next.js feature to avoid using outdated patterns from training data.
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

@@ -152,6 +152,38 @@ function Datenschutz(): JSX.Element {
             </li>
           </ol>
           <br />
+          <strong>Online-Beitrittsformular</strong>
+          <ol className="list-decimal p-4">
+            <li className="pb-2">
+              Wenn Sie unsere Online-Beitrittserklärung nutzen, erheben und verarbeiten wir die im Formular angegebenen personenbezogenen Daten (Mitgliedschaftsart, Name, Vorname, Geburtsdatum, ggf. Name des/der Erziehungsberechtigten,
+              Anschrift, E-Mail-Adresse, ggf. Telefonnummer, Beitragsangaben, ggf. Bankverbindung/SEPA-Lastschriftmandat, digitale Unterschriftenbilder, Einwilligungsstatus sowie den Eingangszeitpunkt).
+            </li>
+            <li className="pb-2">
+              <strong>Zweck und Speicherung:</strong> Die Daten werden verschlüsselt an unseren Server (<span className="font-mono">verein.feuerwehr-donaustauf.de</span>) übermittelt, in einer Datenbank bei unserem Hosting-Anbieter
+              gespeichert und ausschließlich zur Bearbeitung Ihres Beitrittsantrags, zur Mitgliederverwaltung sowie zum Beitragseinzug verarbeitet. Der Zugriff auf die interne Antragsverwaltung (einschließlich eines etwaigen CSV-Exports zur
+              Übernahme in die Mitgliederverwaltung) ist auf befugte Personen beschränkt. Zudem versendet das System eine kurze Benachrichtigungs-E-Mail über den Eingang eines neuen Antrags an die zuständige Vereinsstelle.
+            </li>
+            <li className="pb-2">
+              <strong>Optionale Bestätigungskopie:</strong> Wenn Sie die Option für eine Bestätigungskopie aktivieren, senden wir eine Zusammenfassung Ihrer Angaben (mit maskierter IBAN/Kontonummer) und die digitalen Unterschriftenbilder
+              per E-Mail an die von Ihnen angegebene Adresse. Bitte beachten Sie, dass der E-Mail-Transport nicht durchgehend Ende-zu-Ende-verschlüsselt sein muss.
+            </li>
+            <li className="pb-2">
+              <strong>Rechtsgrundlagen:</strong> Rechtsgrundlage für die Verarbeitung zur Antragsbearbeitung und Durchführung der Mitgliedschaft ist Art. 6 Abs. 1 S. 1 lit. b) DS-GVO. Freiwillige Angaben (z. B. Telefonnummer, freiwilliger
+              Zusatzbeitrag, Bestätigungskopie) verarbeiten wir auf Grundlage Ihrer Einwilligung nach Art. 6 Abs. 1 S. 1 lit. a) DS-GVO. Die Speicherung aufgrund gesetzlicher Aufbewahrungspflichten stützt sich auf Art. 6 Abs. 1 S. 1 lit. c)
+              DS-GVO.
+            </li>
+            <li className="pb-2">
+              <strong>Auftragsverarbeiter:</strong> Technisch erforderliche Dienstleister (Web- und Mail-Hosting) verarbeiten diese Daten ausschließlich in unserem Auftrag auf Grundlage eines Vertrags zur Auftragsverarbeitung nach Art. 28
+              DS-GVO.
+            </li>
+            <li>
+              <strong>Speicherdauer und Löschung:</strong> Online eingereichte Anträge werden aus der Antragsdatenbank gelöscht, sobald sie in die reguläre Mitgliederverwaltung übernommen oder abgelehnt bzw. zurückgenommen wurden, sofern
+              dem keine gesetzlichen Aufbewahrungspflichten (z. B. nach HGB oder AO) entgegenstehen. Ihre Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerspruch und Widerruf bleiben unberührt.
+              Ansprechpartner für den Verein ist der Vorstand (vorsitzender<span className="hidden">beuro</span>@feuerwehr-donaustauf.de); Beschwerdestelle ist das Bayerische Landesamt für Datenschutzaufsicht (BayLDA), Promenade 27, 91522
+              Ansbach.
+            </li>
+          </ol>
+          <br />
           <strong>Kontaktaufnahme per Telefon</strong>
           <ol className="list-decimal p-4">
             <li className="pb-2">
@@ -325,7 +357,7 @@ function Datenschutz(): JSX.Element {
           technische und organisatorische Sicherheitsmaßnahmen getroffen. Deshalb werden unter anderem alle Daten zwischen Ihrem Browser und unserem Server über eine sichere SSL-Verbindung verschlüsselt übertragen.
           <br />
           <br />
-          <strong>Stand: 01.04.2020</strong>
+          <strong>Stand: 23.12.2026</strong>
           <br />
           <br />
           Quelle:{' '}

@@ -17,6 +17,10 @@ interface BeitrittFormContentProps {
   level?: 'h1' | 'h2' | 'h3';
 }
 
+type TextFieldKey = {
+  [K in keyof BeitrittFormData]-?: NonNullable<BeitrittFormData[K]> extends string ? K : never;
+}[keyof BeitrittFormData];
+
 function getBerlinTodayPlaceDate(): string {
   const formatter = new Intl.DateTimeFormat('de-DE', {
     day: '2-digit',
@@ -111,14 +115,16 @@ function BeitrittFormContent({ backHref = '/feuerwehr/beitritt/', level = 'h1' }
     setSubmitError(null);
   };
 
-  const handleTextChange =
-    (field: keyof BeitrittFormData) =>
-      (event: ChangeEvent<HTMLInputElement>): void => {
-        updateField(field, event.target.value as never);
-      };
+  function handleTextChange(field: TextFieldKey): (event: ChangeEvent<HTMLInputElement>) => void {
+    return event => {
+      setFormData(prev => ({ ...prev, [field]: event.target.value }));
+      clearFieldError(field);
+      setSubmitError(null);
+    };
+  }
 
   const copyApplicantToAccountHolder = (): void => {
-    const fullName = `${formData.firstName} ${formData.lastName}`.trim();
+    const fullName = `${formData.lastName}, ${formData.firstName} `.trim();
     if (fullName) {
       updateField('sepaAccountHolder', fullName);
     }
@@ -152,7 +158,7 @@ function BeitrittFormContent({ backHref = '/feuerwehr/beitritt/', level = 'h1' }
     setIsSubmitting(true);
 
     try {
-      const response = await fetch('https://verein.feuerwehr-donaustauf.de/beitritt', {
+      const response = await fetch('https://verein.feuerwehr-donaustauf.de/beitritt.php', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -861,13 +867,39 @@ function BeitrittFormContent({ backHref = '/feuerwehr/beitritt/', level = 'h1' }
 
             <div className="space-y-3 text-sm leading-relaxed text-paragraph dark:text-paragraph-dark">
               <p>
-                Ich willige ein, dass der oben genannte Verein als verantwortliche Stelle die in der Beitrittserklärung erhobenen personenbezogenen Daten wie Name, Vorname, Geburtsdatum, Adresse, E-Mail-Adresse, Telefonnummer und
-                Bankverbindung ausschließlich zum Zwecke der Mitgliederverwaltung, des Beitragseinzuges und der Übermittlung von Vereinsinformationen durch den Verein und für alle in der Satzung genannten Zwecke verarbeitet und nutzt. Eine
-                Übermittlung von Daten an übergeordnete Institutionen findet nur im Rahmen der in der Satzung festgelegten Zwecke statt. Diese Datenübermittlungen sind notwendig zum Zwecke des Vereins. Eine Datenübermittlung an Dritte
-                außerhalb findet nicht statt. Eine Datennutzung für Werbezwecke findet ebenfalls nicht statt. Bei Beendigung der Mitgliedschaft werden die personenbezogenen Daten gelöscht, soweit sie nicht entsprechend der gesetzlichen
-                Vorgaben aufbewahrt werden müssen. Jedes Mitglied hat im Rahmen der Vorgaben der Datenschutzgrundverordnung (DSGVO) und des Bundesdatenschutzgesetzes n.F. (DSAnpUG EU) das Recht auf Auskunft über die personenbezogenen Daten,
-                die zu seiner Person bei der verantwortlichen Stelle gespeichert sind. Außerdem hat das Mitglied im Falle von fehlerhaften Daten ein Korrekturrecht.
+                Ich willige (bzw. bei Minderjährigen als gesetzlicher Vertreter / Erziehungsberechtigter) ein, dass der oben genannte Verein als verantwortliche Stelle die in der Beitrittserklärung erhobenen personenbezogenen Daten wie
+                Name, Vorname, Geburtsdatum, ggf. Name des/der Erziehungsberechtigten, Adresse, E-Mail-Adresse, Telefonnummer, Bankverbindung sowie die digitalen Unterschriften ausschließlich zum Zwecke der Antragsbearbeitung,
+                Mitgliederverwaltung, des Beitragseinzuges und der Übermittlung von Vereinsinformationen durch den Verein und für alle in der Satzung genannten Zwecke verarbeitet und nutzt. Eine Übermittlung von Daten an übergeordnete
+                Institutionen findet nur im Rahmen der in der Satzung festgelegten Zwecke statt. Diese Datenübermittlungen sind notwendig zum Zwecke des Vereins. Eine Datenübermittlung an sonstige Dritte findet nicht statt – ausgenommen
+                technisch erforderliche Auftragsverarbeiter (z. B. Web- und Mail-Hosting) im Rahmen eines Vertrags zur Auftragsverarbeitung nach Art. 28 DSGVO. Eine Datennutzung für Werbezwecke findet ebenfalls nicht statt. Bei Beendigung
+                der Mitgliedschaft werden die personenbezogenen Daten gelöscht, soweit sie nicht entsprechend der gesetzlichen Vorgaben aufbewahrt werden müssen. Jedes Mitglied hat im Rahmen der Vorgaben der Datenschutzgrundverordnung
+                (DSGVO) und des Bundesdatenschutzgesetzes (BDSG) das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch sowie auf Widerruf erteilter Einwilligungen mit Wirkung
+                für die Zukunft.
               </p>
+
+              <div className="rounded-md border border-gray-200 bg-gray-50 p-3.5 text-xs leading-relaxed text-gray-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-gray-300">
+                <p className="mb-1.5 font-semibold text-gray-900 dark:text-gray-100">Hinweise zur digitalen Übermittlung und Speicherung</p>
+                <ul className="list-disc space-y-1 pl-4">
+                  <li>
+                    <strong>Speicherung &amp; Zugriff:</strong> Ihre Angaben (einschließlich der digitalen Unterschriftsbilder, Ihres Einwilligungsstatus und des Eingangszeitpunkts) werden verschlüsselt an{' '}
+                    <span className="font-mono">verein.feuerwehr-donaustauf.de</span> übermittelt, in einer Datenbank auf Servern unseres Hosting-Anbieters (Art. 28 DSGVO) gespeichert und in der internen Vereinsverwaltung ausschließlich von
+                    befugten Personen bearbeitet (ggf. inkl. Datenübernahme per CSV-Export).
+                  </li>
+                  <li>
+                    <strong>Rechtsgrundlagen:</strong> Die Verarbeitung zur Antragsbearbeitung und Durchführung der Mitgliedschaft erfolgt gemäß Art. 6 Abs. 1 lit. b DSGVO; freiwillige Angaben (z. B. Telefonnummer, Zusatzspende,
+                    Bestätigungskopie) auf Grundlage Ihrer Einwilligung gemäß Art. 6 Abs. 1 lit. a DSGVO; gesetzliche Aufbewahrungspflichten nach Art. 6 Abs. 1 lit. c DSGVO.
+                  </li>
+                  <li>
+                    <strong>Löschung aus der Antragsdatenbank:</strong> Online eingereichte Anträge werden nach Übernahme in die Mitgliederverwaltung bzw. unverzüglich nach Ablehnung oder Rücknahme des Antrags aus der Antragsdatenbank
+                    gelöscht, sofern keine gesetzlichen Aufbewahrungspflichten (z. B. nach HGB/AO) entgegenstehen.
+                  </li>
+                  <li>
+                    <strong>Optionale Bestätigungskopie per E-Mail:</strong> Sofern Sie eine Kopie anfordern, werden Ihre Angaben (mit maskierter IBAN) und die Unterschriftsbilder per E-Mail an die angegebene Adresse versandt. Bitte
+                    beachten Sie, dass E-Mails auf dem Transportweg nicht durchgehend Ende-zu-Ende-verschlüsselt sein müssen.
+                  </li>
+                </ul>
+              </div>
+
               <p className="text-xs text-gray-600 dark:text-gray-400">Beschwerdestelle ist das Bayerische Landesamt für Datenschutzaufsicht (BayLDA), Promenade 27, 91522 Ansbach.</p>
             </div>
 

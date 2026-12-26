@@ -7,7 +7,7 @@ import reactPlugin from 'eslint-plugin-react';
 import simpleImportSort from 'eslint-plugin-simple-import-sort';
 
 export default defineConfig([
-  globalIgnores(['.next/**', 'out/**', 'build/**', 'coverage/**', 'node_modules/**', 'next-env.d.ts', 'postcss.config.mjs', 'vitest.setup.ts', '**/*.tsbuildinfo']),
+  globalIgnores(['.next/**', 'out/**', 'build/**', 'coverage/**', 'node_modules/**', 'next-env.d.ts', 'postcss.config.mjs', 'vitest.setup.ts', '**/*.tsbuildinfo', 'mail/admin/assets/*.min.js']),
   js.configs.recommended,
   ...nextVitals,
   ...nextTs,
